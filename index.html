@@ -3,8 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <title>Letter Tracing Game</title>
+
+<!-- Google Font: Questrial (Century Gothic-like) -->
+<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+
 <style>
-html,body{margin:0;padding:0;height:100%;font-family:'Century Gothic',sans-serif;background:#f0f8ff;overflow:hidden;}
+html,body{
+  margin:0;
+  padding:0;
+  height:100%;
+  font-family:'Questrial', 'Century Gothic', sans-serif; /* use Questrial first */
+  background:#f0f8ff;
+  overflow:hidden;
+}
 #startScreen,#traceScreen{display:none;padding:20px;text-align:center;}
 #startScreen.active,#traceScreen.active{display:block;}
 #startScreen.active {
@@ -74,7 +85,7 @@ const popup=document.getElementById('popup');
 const cheerSound=document.getElementById('cheerSound');
 const sparkleSound=document.getElementById('sparkleSound');
 
-let drawing=false,charVal='',drawnPoints=[],penColor='#FFD700',confettiParticles=[],sparkleParticles=[],brushSize=40; // increased brush
+let drawing=false,charVal='',drawnPoints=[],penColor='#FFD700',confettiParticles=[],sparkleParticles=[],brushSize=40;
 
 // Colors
 const colors=['#FFD700','#FF69B4','#00BFFF','#32CD32','#FF4500','#800080','#00CED1'];
@@ -101,14 +112,14 @@ resizeCanvas();drawDottedCharacter(charVal);
 // Draw dotted character with descender adjustment
 function drawDottedCharacter(c){
 ctx.clearRect(0,0,canvas.width,canvas.height);
-ctx.font=`${canvas.height*0.9}px "Century Gothic",sans-serif`;
+ctx.font=`${canvas.height*0.9}px 'Questrial', 'Century Gothic', sans-serif`;
 ctx.setLineDash([5,15]);
 ctx.strokeStyle='#ccc';
 ctx.lineWidth=4;
 
 let yPos = canvas.height*0.85;
 if(['p','q','y','g','j'].includes(c.toLowerCase())){
-  yPos = canvas.height*0.75; // move up for descenders
+  yPos = canvas.height*0.75;
 }
 
 ctx.strokeText(c,(canvas.width-ctx.measureText(c).width)/2,yPos);
@@ -194,13 +205,13 @@ animateSparkles();
 
 // Well done popup
 function showWellDone(){
-clearCanvas(); // clear pen trails
+clearCanvas();
 popup.style.display='block';
 popup.style.animation='none';
 popup.offsetHeight;
 popup.style.animation='popupIn 0.6s ease forwards';
 cheerSound.play();
-launchConfetti(0.2); // bigger and slower
+launchConfetti(0.2);
 setTimeout(()=>{popup.style.display='none';},3000);
 }
 
